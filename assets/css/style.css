@@ -250,8 +250,13 @@
         right: 2px;
         padding: 0.875rem;
         border: none;
+
         .icon-x {
             stroke: var(--color-button-text-secondary);
+        }
+
+        .icon-x:hover {
+            stroke: var(--color-hover);
         }
     }
 
