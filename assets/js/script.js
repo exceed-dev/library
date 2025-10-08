@@ -76,3 +76,61 @@ addBookToLibrary(
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, "Not read yet");
 
 console.table(myLibrary);
+
+const cardContainer = document.getElementById("card-container");
+// function to display book objects to the user
+function displayBook() {
+    for (let i = 0; i < myLibrary.length; i++) {
+        const bookObj = myLibrary[i];
+        const bookId = bookObj.id;
+
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.setAttribute("data-id", bookId);
+
+        const innerCard = document.createElement("div");
+        innerCard.classList.add("inner-card");
+
+        const textContainer = document.createElement("div");
+        textContainer.classList.add("text-container");
+
+        const bookTitle = document.createElement("h2");
+        bookTitle.classList.add("title");
+        bookTitle.textContent = bookObj.title;
+
+        const bookAuthor = document.createElement("p");
+        bookAuthor.classList.add("text");
+        bookAuthor.textContent = bookObj.author;
+
+        const bookPages = document.createElement("p");
+        bookPages.classList.add("text");
+        bookPages.textContent = bookObj.pages;
+
+        const buttonContainer = document.createElement("div");
+        buttonContainer.classList.add("button-container");
+
+        const buttonEdit = document.createElement("button");
+        buttonEdit.classList.add("button-primary");
+
+        const buttonDelete = document.createElement("button");
+        buttonDelete.classList.add("button-secondary");
+        buttonDelete.textContent = "DELETE";
+
+        const bookStatus = document.createElement("p");
+        bookStatus.classList.add("read-status");
+        bookStatus.textContent = bookObj.status;
+
+        textContainer.appendChild(bookTitle);
+        textContainer.appendChild(bookAuthor);
+        textContainer.appendChild(bookPages);
+        buttonContainer.appendChild(buttonEdit);
+        buttonContainer.appendChild(buttonDelete);
+        innerCard.appendChild(textContainer);
+        innerCard.appendChild(buttonContainer);
+        card.appendChild(innerCard);
+        card.appendChild(bookStatus);
+        cardContainer.appendChild(card);
+    }
+}
+
+displayBook();
