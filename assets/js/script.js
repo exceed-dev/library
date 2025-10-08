@@ -32,6 +32,7 @@ form.addEventListener("submit", (e) => {
     }
 
     addBookToLibrary(title, author, pages, status);
+    displayBook();
     clearInput();
     e.preventDefault();
     modal.close();
