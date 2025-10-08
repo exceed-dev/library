@@ -1,0 +1,153 @@
+@layer fonts {
+    /* rubik-regular - latin */
+    @font-face {
+        font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+        font-family: "Rubik";
+        font-style: normal;
+        font-weight: 400;
+        src: url("../fonts/rubik-v31-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
+    /* rubik-600 - latin */
+    @font-face {
+        font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+        font-family: "Rubik";
+        font-style: normal;
+        font-weight: 600;
+        src: url("../fonts/rubik-v31-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
+}
+
+@layer typography {
+    :root {
+        /* font family */
+        --ff-rubik: "Rubik";
+        /* font weight */
+        --fw-regular: 400;
+        --fw-semibold: 600;
+        /* font size */
+        --fs-36: 2.25rem;
+        --fs-24: 1.5rem;
+        --fs-18: 1.125rem;
+        --fs-16: 1rem;
+        --fs-14: 0.875rem;
+
+        --fs-body: var(--fs-16);
+        --fs-heading: var(--fs-18);
+        --fs-button: var(--fs-14);
+        --fs-card-title: var(--fs-16);
+        --fs-card-text: var(--fs-16);
+        --fs-card-status: var(--fs-14);
+        --fs-form-title: var(--fs-16);
+        --fs-form-input: var(--fs-14);
+        --fs-form-label: var(--fs-14);
+
+        @media (width >= calc(600 / 16 * 1rem)) {
+            --fs-heading: var(--fs-24);
+        }
+
+        @media (width >= calc(1100 / 16 * 1rem)) {
+            --fs-heading: var(--fs-36);
+        }
+    }
+}
+
+@layer color {
+    :root {
+        --color-gray-900: #131616;
+        --color-gray-500: #7d8688;
+        --color-gray-100: #e6edee;
+        --color-brown-500: #99685d;
+
+        --color-background: var(--color-gray-900);
+        --color-text: var(--color-gray-100);
+        --color-border: var(--color-gray-500);
+        --color-hover: var(--color-brown-500);
+        --color-button-bg-primary: var(--color-gray-100);
+        --color-button-bg-secondary: var(--color-gray-900);
+        --color-button-text-primary: var(--color-gray-900);
+        --color-button-text-secondary: var(--color-gray-100);
+    }
+}
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background-color: var(--color-background);
+        color: var(--color-text);
+        font-family: var(--ff-rubik), Arial, Helvetica, sans-serif;
+        font-weight: var(--fw-regular);
+        font-size: var(--fs-body);
+        line-height: 1.5;
+    }
+
+    button {
+        font-family: var(--ff-rubik), Arial, Helvetica, sans-serif;
+        display: block;
+        font-size: var(--fs-button);
+        font-weight: var(--fw-semibold);
+        line-height: 1;
+        letter-spacing: 0.15em;
+        border: none;
+        outline: none;
+        cursor: pointer;
+    }
+
+    h1,
+    h2,
+    p {
+        margin: 0;
+    }
+}
+
+@layer button {
+    .button-primary {
+        /* width: 100%; */
+        padding: 1rem;
+
+        background-color: var(--color-button-bg-primary);
+        color: var(--color-button-text-primary);
+        border: 2px solid transparent;
+
+        &:hover {
+            background-color: var(--color-hover);
+        }
+    }
+
+    .button-secondary {
+        padding: 1rem;
+        background-color: var(--color-button-bg-secondary);
+        color: var(--color-button-text-secondary);
+        border: 2px solid var(--color-border);
+        box-sizing: border-box;
+
+        &:hover {
+            border: 2px solid var(--color-hover);
+            color: var(--color-hover);
+        }
+    }
+}
+
+@layer layout {
+    .wrapper {
+        display: grid;
+        grid-template-columns: 1.5rem 1fr 1.5rem;
+
+        > * {
+            grid-column: 2;
+        }
+
+        @media (width >= calc(600 / 16 * 1rem)) {
+            grid-template-columns: 2.5rem 1fr 2.5rem;
+        }
+    }
+
+    body {
+        max-width: 120rem;
+    }
+}
