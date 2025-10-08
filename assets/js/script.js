@@ -78,6 +78,20 @@ addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, "Not read yet");
 
 console.table(myLibrary);
 
+// function to remove book object from array and UI
+function deleteBook(buttonDelete) {
+    buttonDelete.addEventListener("click", (e) => {
+        const currentBook = e.target.closest("[data-id]");
+        for (let i = 0; i < myLibrary.length; i++) {
+            if (currentBook.dataset.id === myLibrary[i].id) {
+                myLibrary.splice(i, 1);
+                currentBook.remove();
+                break;
+            }
+        }
+    });
+}
+
 const cardContainer = document.getElementById("card-container");
 // function to display book objects to the user
 function displayBook() {
@@ -116,6 +130,7 @@ function displayBook() {
         const buttonDelete = document.createElement("button");
         buttonDelete.classList.add("button-secondary");
         buttonDelete.textContent = "DELETE";
+        deleteBook(buttonDelete);
 
         const bookStatus = document.createElement("p");
         bookStatus.classList.add("read-status");
