@@ -31,6 +31,7 @@ form.addEventListener("submit", (e) => {
         status = "not read yet";
     }
 
+    addBookToLibrary(title, author, pages, status);
     clearInput();
     e.preventDefault();
 });
