@@ -93,15 +93,7 @@ function addBookToLibrary(title, author, pages, status) {
     myLibrary.push(book);
 }
 
-addBookToLibrary(
-    "makanya mikir",
-    "abigail limuria & cania citta",
-    295,
-    "already read"
-);
-addBookToLibrary("the hobbit", "j.r.r. tolkien", 295, "not read yet");
-
-console.table(myLibrary);
+// console.table(myLibrary);
 
 // function to remove book object from array and UI
 function deleteBook(buttonDelete) {
@@ -120,58 +112,73 @@ function deleteBook(buttonDelete) {
 const cardContainer = document.getElementById("card-container");
 // function to display book objects to the user
 function displayBook() {
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    const innerCard = document.createElement("div");
+    innerCard.classList.add("inner-card");
+
+    const textContainer = document.createElement("div");
+    textContainer.classList.add("text-container");
+
+    const bookTitle = document.createElement("h2");
+    bookTitle.classList.add("title");
+
+    const bookAuthor = document.createElement("p");
+    bookAuthor.classList.add("text");
+
+    const bookPages = document.createElement("p");
+    bookPages.classList.add("text");
+
+    const buttonContainer = document.createElement("div");
+    buttonContainer.classList.add("button-container");
+
+    const buttonEdit = document.createElement("button");
+    buttonEdit.classList.add("button-primary");
+
+    const buttonDelete = document.createElement("button");
+    buttonDelete.classList.add("button-secondary");
+    buttonDelete.textContent = "DELETE";
+
+    const bookStatus = document.createElement("p");
+    bookStatus.classList.add("read-status");
+
     for (let i = 0; i < myLibrary.length; i++) {
         const bookObj = myLibrary[i];
         const bookId = bookObj.id;
 
-        const card = document.createElement("div");
-        card.classList.add("card");
         card.setAttribute("data-id", bookId);
 
-        const innerCard = document.createElement("div");
-        innerCard.classList.add("inner-card");
-
-        const textContainer = document.createElement("div");
-        textContainer.classList.add("text-container");
-
-        const bookTitle = document.createElement("h2");
-        bookTitle.classList.add("title");
         bookTitle.textContent = bookObj.title;
 
-        const bookAuthor = document.createElement("p");
-        bookAuthor.classList.add("text");
         bookAuthor.textContent = bookObj.author;
 
-        const bookPages = document.createElement("p");
-        bookPages.classList.add("text");
-        bookPages.textContent = bookObj.pages;
+        bookPages.textContent = `${bookObj.pages} pages`;
 
-        const buttonContainer = document.createElement("div");
-        buttonContainer.classList.add("button-container");
-
-        const buttonEdit = document.createElement("button");
-        buttonEdit.classList.add("button-primary");
-
-        const buttonDelete = document.createElement("button");
-        buttonDelete.classList.add("button-secondary");
-        buttonDelete.textContent = "DELETE";
         deleteBook(buttonDelete);
 
-        const bookStatus = document.createElement("p");
-        bookStatus.classList.add("read-status");
         bookObj.editStatus(buttonEdit, bookStatus);
-
-        textContainer.appendChild(bookTitle);
-        textContainer.appendChild(bookAuthor);
-        textContainer.appendChild(bookPages);
-        buttonContainer.appendChild(buttonEdit);
-        buttonContainer.appendChild(buttonDelete);
-        innerCard.appendChild(textContainer);
-        innerCard.appendChild(buttonContainer);
-        card.appendChild(innerCard);
-        card.appendChild(bookStatus);
-        cardContainer.appendChild(card);
     }
+
+    textContainer.appendChild(bookTitle);
+    textContainer.appendChild(bookAuthor);
+    textContainer.appendChild(bookPages);
+    buttonContainer.appendChild(buttonEdit);
+    buttonContainer.appendChild(buttonDelete);
+    innerCard.appendChild(textContainer);
+    innerCard.appendChild(buttonContainer);
+    card.appendChild(innerCard);
+    card.appendChild(bookStatus);
+    cardContainer.appendChild(card);
 }
 
+addBookToLibrary(
+    "makanya mikir",
+    "abigail limuria & cania citta",
+    295,
+    "already read"
+);
+displayBook();
+
+addBookToLibrary("the hobbit", "j.r.r. tolkien", 295, "not read yet");
 displayBook();
