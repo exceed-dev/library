@@ -55,3 +55,22 @@ function Book(title, author, pages, status) {
     this.status = status;
     this.id = crypto.randomUUID();
 }
+
+// Array to store book object
+const myLibrary = [];
+
+// function to create book object and push it to the myLibrary array
+function addBookToLibrary(title, author, pages, status) {
+    const book = new Book(title, author, pages, status);
+    myLibrary.push(book);
+}
+
+addBookToLibrary(
+    "Makanya mikir",
+    "Abigail Limuria & Cania Citta",
+    295,
+    "Already read"
+);
+addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, "Not read yet");
+
+console.table(myLibrary);
