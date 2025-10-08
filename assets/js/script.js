@@ -34,6 +34,7 @@ form.addEventListener("submit", (e) => {
     addBookToLibrary(title, author, pages, status);
     clearInput();
     e.preventDefault();
+    modal.close();
 });
 
 // Clear the input data form after submit
