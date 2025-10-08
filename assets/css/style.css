@@ -7,6 +7,14 @@
         font-weight: 400;
         src: url("../fonts/rubik-v31-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
     }
+    /* rubik-500 - latin */
+    @font-face {
+        font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+        font-family: "Rubik";
+        font-style: normal;
+        font-weight: 500;
+        src: url("../fonts/rubik-v31-latin-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
     /* rubik-600 - latin */
     @font-face {
         font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
@@ -23,6 +31,7 @@
         --ff-rubik: "Rubik";
         /* font weight */
         --fw-regular: 400;
+        --fw-medium: 500;
         --fw-semibold: 600;
         /* font size */
         --fs-36: 2.25rem;
@@ -34,10 +43,9 @@
         --fs-body: var(--fs-16);
         --fs-heading: var(--fs-18);
         --fs-button: var(--fs-14);
-        --fs-card-title: var(--fs-16);
+        --fs-title: var(--fs-16);
         --fs-card-text: var(--fs-16);
         --fs-card-status: var(--fs-14);
-        --fs-form-title: var(--fs-16);
         --fs-form-input: var(--fs-14);
         --fs-form-label: var(--fs-14);
 
@@ -112,7 +120,7 @@
 
         background-color: var(--color-button-bg-primary);
         color: var(--color-button-text-primary);
-        border: 2px solid transparent;
+        border: 1px solid transparent;
 
         &:hover {
             background-color: var(--color-hover);
@@ -123,11 +131,11 @@
         padding: 1rem;
         background-color: var(--color-button-bg-secondary);
         color: var(--color-button-text-secondary);
-        border: 2px solid var(--color-border);
+        border: 1px solid var(--color-border);
         box-sizing: border-box;
 
         &:hover {
-            border: 2px solid var(--color-hover);
+            border: 1px solid var(--color-hover);
             color: var(--color-hover);
         }
     }
@@ -142,7 +150,7 @@
             grid-column: 2;
         }
 
-        @media (width >= calc(600 / 16 * 1rem)) {
+        @media (width >= calc(640 / 16 * 1rem)) {
             grid-template-columns: 2.5rem 1fr 2.5rem;
         }
     }
@@ -167,5 +175,90 @@
         @media (width >= calc(640 / 16 * 1rem)) {
             margin-top: 2.5rem;
         }
+    }
+}
+
+@layer main {
+    .fab-container {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+
+        @media (width >= calc(640 / 16 * 1rem)) {
+            bottom: 2.5rem;
+            right: 2.5rem;
+        }
+    }
+
+    .fab-button {
+        .icon-plus {
+            stroke: var(--color-button-text-primary);
+        }
+    }
+
+    .modal {
+        position: relative;
+        border: none;
+        margin: auto;
+        padding: 0;
+        background: transparent;
+    }
+
+    .form {
+        width: 17rem;
+        border: 1px solid var(--color-border);
+        padding: 1rem;
+        background-color: var(--color-background);
+
+        @media (width >= calc(640 / 16 * 1rem)) {
+            width: 25rem;
+        }
+
+        .title {
+            margin-bottom: 1.5rem;
+        }
+
+        .label {
+            font-size: var(--fs-form-label);
+            color: var(--color-text);
+            font-weight: var(--fw-medium);
+            letter-spacing: 0.15em;
+            padding-bottom: 4px;
+        }
+
+        .input {
+            width: 100%;
+            padding: 1rem;
+            outline: none;
+            border: 1px solid var(--color-border);
+            background: var(--color-background);
+            color: var(--color-text);
+            font-size: var(--fs-form-input);
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+        }
+
+        .button-submit {
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+    }
+
+    .button-close {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        padding: 0.875rem;
+        border: none;
+        .icon-x {
+            stroke: var(--color-button-text-secondary);
+        }
+    }
+
+    .title {
+        font-size: var(--fs-title);
+        font-weight: var(--fw-semibold);
+        color: var(--color-text);
+        letter-spacing: 0.15em;
     }
 }

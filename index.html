@@ -50,15 +50,28 @@
                     <input type="text" class="input" id="input-title" />
                     <label for="input-author" class="label">Author</label>
                     <input type="text" class="input" id="input-author" />
-                    <label for="pages" class="label">Pages</label>
+                    <label for="input-pages" class="label">Pages</label>
                     <input type="number" class="input" id="input-pages" />
-                    <input type="checkbox" class="checkbox" id="input-status" />
-                    <label for="input-status" class="label">Read</label>
-                    <button class="button button-primary" type="submit">
+
+                    <label for="input-status" class="label"
+                        ><input
+                            type="checkbox"
+                            class="checkbox"
+                            id="input-status"
+                        />
+                        Read</label
+                    >
+                    <button
+                        class="button button-primary button-submit"
+                        type="submit"
+                    >
                         ADD BOOK
                     </button>
                 </form>
-                <button class="button button-secondary" id="button-close">
+                <button
+                    class="button button-secondary button-close"
+                    id="button-close"
+                >
                     <svg
                         class="icon-x"
                         stroke="black"
