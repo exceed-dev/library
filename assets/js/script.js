@@ -59,6 +59,31 @@ function Book(title, author, pages, status) {
     this.id = crypto.randomUUID();
 }
 
+// function to switch read status
+Book.prototype.editStatus = function (buttonEdit, bookStatus) {
+    if (this.status === "already read") {
+        buttonEdit.textContent = "MARK UNREAD";
+    } else if (this.status === "not read yet") {
+        buttonEdit.textContent = "MARK READ";
+    }
+
+    bookStatus.textContent = this.status;
+
+    buttonEdit.addEventListener("click", () => {
+        if (this.status === "already read") {
+            this.status = "not read yet";
+
+            buttonEdit.textContent = "MARK READ";
+        } else if (this.status === "not read yet") {
+            this.status = "already read";
+
+            buttonEdit.textContent = "MARK UNREAD";
+        }
+
+        bookStatus.textContent = this.status;
+    });
+};
+
 // Array to store book object
 const myLibrary = [];
 
@@ -69,12 +94,12 @@ function addBookToLibrary(title, author, pages, status) {
 }
 
 addBookToLibrary(
-    "Makanya mikir",
-    "Abigail Limuria & Cania Citta",
+    "makanya mikir",
+    "abigail limuria & cania citta",
     295,
-    "Already read"
+    "already read"
 );
-addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, "Not read yet");
+addBookToLibrary("the hobbit", "j.r.r. tolkien", 295, "not read yet");
 
 console.table(myLibrary);
 
@@ -134,7 +159,7 @@ function displayBook() {
 
         const bookStatus = document.createElement("p");
         bookStatus.classList.add("read-status");
-        bookStatus.textContent = bookObj.status;
+        bookObj.editStatus(buttonEdit, bookStatus);
 
         textContainer.appendChild(bookTitle);
         textContainer.appendChild(bookAuthor);
