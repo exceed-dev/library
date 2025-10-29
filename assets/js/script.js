@@ -36,6 +36,39 @@ class Book {
   }
 }
 
+// Library Classes
+class Library {
+  constructor() {
+    this.books = [];
+  }
+
+  addBook(book) {
+    // Just accept object from class Book
+    if (book instanceof Book) {
+      this.books.push(book);
+    } else {
+      throw new Error("Only Book instances can be added!");
+    }
+  }
+
+  removeBook(bookId) {
+    this.books = this.books.filter((book) => book.id !== bookId);
+  }
+
+  toggleBookStatus(bookId) {
+    const book = this.books.find((book) => book.id === bookId);
+    if (book) {
+      book.toggleReadStatus();
+    } else {
+      console.log("Book not found!");
+    }
+  }
+
+  getAllBooks() {
+    return this.books;
+  }
+}
+
 // Open dialog modal
 const modal = document.getElementById("modal");
 const buttonOpen = document.getElementById("button-open"); // button to open modal
