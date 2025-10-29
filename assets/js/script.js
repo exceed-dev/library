@@ -1,3 +1,41 @@
+// Logic
+// Book Classes
+class Book {
+  constructor(title, author, pages, readStatus = false) {
+    this._id = crypto.randomUUID();
+    this._title = title;
+    this._author = author;
+    this._pages = pages;
+    this._readStatus = readStatus; // true = read, false = not read yet.
+  }
+
+  //   Getters
+  get id() {
+    return this._id;
+  }
+
+  get title() {
+    return this._title;
+  }
+
+  get author() {
+    return this._author;
+  }
+
+  get pages() {
+    return this._pages;
+  }
+
+  get readStatus() {
+    return this._readStatus;
+  }
+
+  // Method for toggle
+  toggleReadStatus() {
+    this._readStatus = !this._readStatus;
+  }
+}
+
 // Open dialog modal
 const modal = document.getElementById("modal");
 const buttonOpen = document.getElementById("button-open"); // button to open modal
@@ -44,42 +82,6 @@ function clearInput() {
   inputAuthor.value = "";
   inputPages.value = "";
   inputStatus.checked = false;
-}
-
-// Book Classes
-class Book {
-  constructor(bookTitle, bookAuthor, bookPages, bookStatus, books) {
-    this.bookTitle = bookTitle;
-    this.bookAuthor = bookAuthor;
-    this.bookPages = bookPages;
-    this.bookStatus = bookStatus;
-    this.bookId = crypto.randomUUID();
-    this.books = books; // array books
-  }
-
-  get title() {
-    return this.bookTitle;
-  }
-
-  get author() {
-    return this.bookAuthor;
-  }
-
-  get pages() {
-    return this.bookPages;
-  }
-
-  get readStatus() {
-    return this.bookStatus;
-  }
-
-  set readStatus(bookStatus) {
-    this.bookStatus = bookStatus;
-  }
-
-  get id() {
-    return this.bookId;
-  }
 }
 
 // Constructor function to create a book object
@@ -212,9 +214,18 @@ addBookToLibrary(
   "makanya mikir",
   "abigail limuria & cania citta",
   295,
-  "already read"
+  "already read",
+  myLibrary
 );
-displayBook();
+// displayBook();
 
-addBookToLibrary("the hobbit", "j.r.r. tolkien", 295, "not read yet");
-displayBook();
+addBookToLibrary(
+  "the hobbit",
+  "j.r.r. tolkien",
+  295,
+  "not read yet",
+  myLibrary
+);
+// displayBook();
+
+console.table(myLibrary);
