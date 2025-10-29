@@ -124,8 +124,8 @@ Book.prototype.editStatus = function (buttonEdit, bookStatus) {
 const myLibrary = [];
 
 // function to create book object and push it to the myLibrary array
-function addBookToLibrary(title, author, pages, status) {
-  const book = new Book(title, author, pages, status);
+function addBookToLibrary(title, author, pages, status, books) {
+  const book = new Book(title, author, pages, status, books);
   myLibrary.push(book);
 }
 
